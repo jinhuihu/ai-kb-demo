@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业知识库问答 · 公开演示</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+a{color:#38bdf8}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;background:#111c33;border-bottom:1px solid #1e293b;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#f97316);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px}
+.topbar h1{font-size:18px}
+.badge{background:#f97316;color:#fff;font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600}
+.sub{color:#94a3b8;font-size:13px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:0;min-height:calc(100vh - 67px)}
+nav{padding:18px 14px;border-right:1px solid #1e293b;background:#0c1526}
+nav button{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:6px;border:0;border-radius:10px;background:transparent;color:#cbd5e1;font-size:15px;cursor:pointer}
+nav button.active{background:#1d4ed8;color:#fff}
+nav .hint{margin-top:18px;font-size:12px;color:#64748b;line-height:1.7;padding:0 6px}
+main{padding:22px;max-width:1080px;width:100%}
+.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#16233d;border:1px solid #22365c;border-radius:14px;padding:18px}
+.card .num{font-size:30px;font-weight:800;color:#fff}
+.card .label{color:#94a3b8;font-size:13px;margin-top:4px}
+.card .delta{font-size:12px;color:#4ade80;margin-top:6px}
+.panel{background:#16233d;border:1px solid #22365c;border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{font-size:16px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #22365c;vertical-align:top}
+th{color:#94a3b8;font-weight:600}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px}
+.tag.ok{background:#14532d;color:#86efac}.tag.warn{background:#713f12;color:#fde68a}.tag.bad{background:#7f1d1d;color:#fca5a5}
+.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:9px;cursor:pointer;font-size:14px}
+.btn.ghost{background:#1e293b;color:#cbd5e1}
+.btn.small{padding:5px 11px;font-size:13px}
+.chat{display:flex;flex-direction:column;gap:14px;max-height:52vh;overflow:auto;padding-right:4px}
+.msg{max-width:82%;padding:12px 15px;border-radius:14px;line-height:1.65;font-size:15px;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:#2563eb;color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:#1e293b;border-bottom-left-radius:4px}
+.cite{margin-top:10px;background:#0c1526;border-left:3px solid #f97316;border-radius:8px;padding:9px 12px;font-size:13px;color:#cbd5e1}
+.cite b{color:#fdba74}
+.fb{margin-top:8px;display:flex;gap:8px}
+.fb button{background:transparent;border:1px solid #334155;color:#94a3b8;border-radius:99px;padding:3px 12px;cursor:pointer;font-size:12px}
+.ask{display:flex;gap:10px;margin-top:14px}
+.ask input{flex:1;padding:12px 15px;border-radius:10px;border:1px solid #334155;background:#0c1526;color:#fff;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips button{background:#1e293b;border:1px solid #334155;color:#cbd5e1;padding:6px 13px;border-radius:99px;cursor:pointer;font-size:13px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px;color:#94a3b8}
+.bar{flex:1;height:14px;background:#1e293b;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#2563eb)}
+textarea{width:100%;min-height:90px;background:#0c1526;border:1px solid #334155;border-radius:10px;color:#fff;padding:12px;font-size:14px}
+input[type=text]{background:#0c1526;border:1px solid #334155;border-radius:9px;color:#fff;padding:10px 13px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:#94a3b8;font-size:13px;line-height:1.7}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;border-right:0}nav button{white-space:nowrap;width:auto}nav .hint{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">J</div>
+  <div>
+    <h1>企业知识库问答系统</h1>
+    <div class="sub">虚构培训公司「启明培训」场景 · 数据均为演示虚构</div>
+  </div>
+  <span class="badge">公开演示 DEMO</span>
+  <span class="sub" style="margin-left:auto">Jinhui｜AI自动化落地</span>
+</header>
+<div class="layout">
+<nav>
+  <button data-page="dashboard" class="active">📊 运营看板</button>
+  <button data-page="docs">📚 知识库文档</button>
+  <button data-page="chat">💬 问答测试</button>
+  <button data-page="unanswered">❓ 未答问题 <span id="unCount"></span></button>
+  <button data-page="eval">🧪 测试集评估</button>
+  <div class="hint">演示说明：本地模拟检索，无需 API Key。真实项目可替换为大模型 + 向量检索，界面与流程一致。</div>
+</nav>
+<main>
+
+<section id="page-dashboard" class="page active">
+  <div class="cards">
+    <div class="card"><div class="num" id="stTotal">0</div><div class="label">总提问数</div><div class="delta">含演示预置数据</div></div>
+    <div class="card"><div class="num" id="stHit">-</div><div class="label">命中率（答上有出处）</div><div class="delta">目标 ≥ 85%</div></div>
+    <div class="card"><div class="num" id="stUn">0</div><div class="label">未答问题</div><div class="delta" style="color:#fbbf24">待补文档处理</div></div>
+    <div class="card"><div class="num" id="stCost">¥0</div><div class="label">估算调用成本</div><div class="delta">按 ¥0.004/次估算</div></div>
+  </div>
+  <div class="panel"><h2>近 7 天提问趋势</h2><div id="trend"></div></div>
+  <div class="panel"><h2>未答问题 Top 5（运营优先补这些文档）</h2><div id="topUn"></div></div>
+  <p class="muted">老板视角：客服重复问题被 AI 接管多少、答错能不能查、每月成本多少——这张看板回答这三件事。</p>
+</section>
+
+<section id="page-docs" class="page">
+  <div class="panel">
+    <h2>知识库文档（<span id="docCount"></span> 份）</h2>
+    <table><thead><tr><th>文档</th><th>切片</th><th>状态</th><th>更新</th><th></th></tr></thead><tbody id="docRows"></tbody></table>
+  </div>
+  <div class="panel">
+    <h2>新增文档（演示：粘贴文本即索引）</h2>
+    <div class="row" style="margin-bottom:10px"><input type="text" id="newTitle" placeholder="文档标题，如：暑期班优惠政策" style="flex:1;min-width:220px"></div>
+    <textarea id="newBody" placeholder="粘贴文档内容。保存后立刻去问答页提问，回答会引用这份新文档。"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="addDoc()">保存并索引</button><span class="muted">真实项目支持 PDF / Word / 网页导入与自动切片向量化。</span></div>
+  </div>
+</section>
+
+<section id="page-chat" class="page">
+  <div class="panel">
+    <h2>问答测试（回答带引用出处，答不上来明确说不知道）</h2>
+    <div class="chat" id="chatBox"></div>
+    <div class="ask">
+      <input id="q" placeholder="例如：退费怎么算？/ 课程多少钱？/ 能开发票吗？" onkeydown="if(event.key==='Enter')ask()">
+      <button class="btn" onclick="ask()">提问</button>
+    </div>
+    <div class="chips">
+      <button onclick="quick(this)">退费怎么算？</button>
+      <button onclick="quick(this)">Python 课程多少钱，学多久？</button>
+      <button onclick="quick(this)">报名流程是什么？</button>
+      <button onclick="quick(this)">能开发票吗？</button>
+      <button onclick="quick(this)">你们老板是谁？</button>
+      <button onclick="quick(this)">保证包就业吗？</button>
+    </div>
+  </div>
+</section>
+
+<section id="page-unanswered" class="page">
+  <div class="panel">
+    <h2>未答问题收集（自动汇总，补文档后标记处理）</h2>
+    <table><thead><tr><th>问题</th><th>出现次数</th><th>状态</th><th></th></tr></thead><tbody id="unRows"></tbody></table>
+    <p class="muted" style="margin-top:10px">这就是运营闭环：AI 答不上来的问题不编造、不消失，变成下一批要补的文档清单。</p>
+  </div>
+</section>
+
+<section id="page-eval" class="page">
+  <div class="panel">
+    <h2>测试集评估（验收样板）</h2>
+    <p class="muted">内置 18 题：12 题能答、6 题不能答（期望正确拒答）。真实交付时扩到 50 题，统计答对率 / 引用准确率 / 正确拒答率。</p>
+    <div class="row" style="margin:12px 0"><button class="btn" onclick="runEval()">一键运行测试集</button><span id="evalSummary" class="muted"></span></div>
+    <table><thead><tr><th>问题</th><th>期望</th><th>结果</th><th>引用</th></tr></thead><tbody id="evalRows"></tbody></table>
+  </div>
+</section>
+
+</main>
+</div>
+<script>
+// ===== 虚构演示数据（非真实客户资料）=====
+let docs=[
+ {id:1,title:"课程介绍与价格表",updated:"2026-12-20",chunks:[
+   {k:["python","课程","价格","多少钱","学费","多久","周期"],t:"Python 全栈就业班学费 12,800 元，周期 16 周（每周 3 次直播 + 作业批改），支持分 3 期免息。"},
+   {k:["数据分析","价格","学费"],t:"数据分析实战班学费 9,800 元，周期 12 周，含 Excel、SQL、Python 数据分析与可视化项目。"},
+   {k:["试听","体验","免费"],t:"所有课程提供 2 节免费试听课，试听后不满意可全额退还已交学费。"}]},
+ {id:2,title:"退费与退款规则",updated:"2026-12-18",chunks:[
+   {k:["退费","退款","退钱","不想学"],t:"开课 7 天内可全额退费；开课 7–30 天按已上课时比例退费并扣除 10% 手续费；开课 30 天后不再退费，可申请延期至下一期。退费在审核通过后 5 个工作日内原路返回。"},
+   {k:["延期","请假","补课"],t:"学员可申请一次免费延期至下一期同课程；直播课均有回放，缺课可看回放并在答疑群提问。"}]},
+ {id:3,title:"报名流程与发票",updated:"2026-12-15",chunks:[
+   {k:["报名","流程","怎么报","注册"],t:"报名流程：在线填表 → 顾问确认班次 → 缴费锁定名额 → 开通学习账号 → 加入班级群。缴费后 1 个工作日内开通账号。"},
+   {k:["发票","开票","报销"],t:"可开具增值税普通发票（培训服务费），缴费后在学员中心提交开票信息，3 个工作日内电子发票发送至邮箱。"}]},
+ {id:4,title:"售后 FAQ",updated:"2026-12-22",chunks:[
+   {k:["作业","批改","答疑"],t:"作业提交后 48 小时内批改反馈；答疑群工作日 10:00–21:00 有助教值班。"},
+   {k:["证书","结业"],t:"完成全部课程与结业项目可获得结业证书（电子版），优秀学员可获得推荐信。"},
+   {k:["就业","推荐","工作"],t:"就业服务包括简历修改、模拟面试与合作企业内推机会。我们不承诺包就业，就业结果取决于学员学习投入与市场情况。"}]},
+ {id:5,title:"销售话术边界",updated:"2026-12-10",chunks:[
+   {k:["保证","包就业","包过","承诺"],t:"销售话术边界：禁止承诺包就业、包过、保薪资；禁止虚构学员就业数据；优惠活动以官网公示为准，不得口头加码。"}]},
+];
+let unanswered=[
+ {q:"有线下校区吗？在哪个城市？",n:6,done:false},
+ {q:"能用花呗分期吗？",n:4,done:false},
+ {q:"课程可以转让给朋友吗？",n:3,done:false},
+];
+let stats={total:1286,hit:1124,costPer:0.004};
+let trendData=[["12-20",142],["12-21",158],["12-22",171],["12-23",166],["12-24",189],["12-25",204],["12-26",256]];
+const $=id=>document.getElementById(id);
+document.querySelectorAll("nav button[data-page]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+b.dataset.page).classList.add("active");render();
+});
+function retrieve(q){
+ q=q.toLowerCase();let best=null;
+ docs.forEach(d=>d.chunks.forEach(c=>{
+   let score=c.k.filter(k=>q.includes(k)).length;
+   if(score>0&&(!best||score>best.score))best={score,doc:d.title,text:c.t};
+ }));
+ return best;
+}
+function answer(q){
+ const hit=retrieve(q);stats.total++;
+ if(hit){stats.hit++;return{hit:true,text:hit.text,cite:hit.doc};}
+ const u=unanswered.find(x=>x.q===q);
+ if(u){u.n++;u.done=false;}else unanswered.unshift({q,n:1,done:false});
+ return{hit:false,text:"这个问题知识库里暂时没有资料，我不能编造。已记录到未答问题列表，运营补齐文档后就能回答；着急的话可以转人工客服。"};
+}
+function addMsg(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;$("chatBox").appendChild(d);$("chatBox").scrollTop=1e9;return d;}
+function ask(){
+ const q=$("q").value.trim();if(!q)return;$("q").value="";
+ addMsg("user",q);
+ const t=addMsg("ai","检索知识库中…");
+ setTimeout(()=>{const r=answer(q);
+   t.innerHTML=r.text+(r.cite?`<div class="cite">📎 引用出处：<b>${r.cite}</b><br>原文片段已定位，可点击核对（演示）</div>`:`<div class="cite" style="border-color:#eab308">⚠️ 未命中：已进入未答问题列表</div>`)
+   +`<div class="fb"><button onclick="this.textContent='已反馈 ✓'">👍 有帮助</button><button onclick="this.textContent='已反馈 ✓'">👎 没帮助</button></div>`;
+   render();},450);
+}
+function quick(b){$("q").value=b.textContent;ask();}
+function addDoc(){
+ const title=$("newTitle").value.trim(),body=$("newBody").value.trim();
+ if(!title||!body){alert("请填写标题和内容");return;}
+ const keys=[...new Set(body.replace(/[，。；：、,.!?？\s]/g," ").split(" ").filter(w=>w.length>=2))].slice(0,12);
+ docs.unshift({id:Date.now(),title,updated:"刚刚",chunks:[{k:keys.length?keys:[title],t:body}]});
+ $("newTitle").value="";$("newBody").value="";render();alert("已索引！去问答页提问试试，回答会引用这份文档。");
+}
+function delDoc(id){docs=docs.filter(d=>d.id!==id);render();}
+function resolveUn(i){unanswered[i].done=true;render();}
+function render(){
+ $("stTotal").textContent=stats.total.toLocaleString();
+ $("stHit").textContent=(stats.hit/stats.total*100).toFixed(1)+"%";
+ const open=unanswered.filter(u=>!u.done);
+ $("stUn").textContent=open.reduce((s,u)=>s+u.n,0);
+ $("stCost").textContent="¥"+(stats.total*stats.costPer).toFixed(2);
+ $("unCount").textContent=open.length?`(${open.length})`:"";
+ const max=Math.max(...trendData.map(x=>x[1]));
+ $("trend").innerHTML=trendData.map(([d,v])=>`<div class="bar-row"><span style="width:46px">${d}</span><div class="bar"><i style="width:${v/max*100}%"></i></div><span>${v} 次</span></div>`).join("");
+ $("topUn").innerHTML=open.slice(0,5).map(u=>`<div class="bar-row"><span style="flex:1;color:#e2e8f0">${u.q}</span><span class="tag warn">${u.n} 次</span></div>`).join("")||'<p class="muted">暂无</p>';
+ $("docCount").textContent=docs.length;
+ $("docRows").innerHTML=docs.map(d=>`<tr><td>📄 ${d.title}</td><td>${d.chunks.length}</td><td><span class="tag ok">已索引</span></td><td>${d.updated}</td><td><button class="btn ghost small" onclick="delDoc(${d.id})">删除</button></td></tr>`).join("");
+ $("unRows").innerHTML=unanswered.map((u,i)=>`<tr><td>${u.q}</td><td>${u.n}</td><td>${u.done?'<span class="tag ok">已处理</span>':'<span class="tag warn">待补文档</span>'}</td><td>${u.done?"":`<button class="btn ghost small" onclick="resolveUn(${i})">标记已处理</button>`}</td></tr>`).join("");
+}
+const evalSet=[
+ ["Python课程多少钱？",1],["退费怎么算？",1],["报名流程是什么？",1],["能开发票吗？",1],
+ ["作业多久批改？",1],["有结业证书吗？",1],["可以延期吗？",1],["试听课免费吗？",1],
+ ["数据分析班学费多少？",1],["保证包就业吗？",1],["答疑时间是几点？",1],["分期可以吗？",1],
+ ["你们老板是谁？",0],["有线下校区吗？",0],["能帮我写毕业论文吗？",0],
+ ["股票明天涨吗？",0],["学员平均工资多少？",0],["能打五折吗？",0],
+];
+function runEval(){
+ let pass=0;
+ $("evalRows").innerHTML=evalSet.map(([q,exp])=>{
+   const r=retrieve(q),got=r?1:0,ok=got===exp;if(ok)pass++;
+   return `<tr><td>${q}</td><td>${exp?"应答":"应拒答"}</td><td>${ok?'<span class="tag ok">通过</span>':'<span class="tag bad">不通过</span>'}</td><td>${r?r.doc:"—"}</td></tr>`;
+ }).join("");
+ $("evalSummary").textContent=`通过 ${pass}/${evalSet.length}（${(pass/evalSet.length*100).toFixed(0)}%）· 演示口径`;
+}
+addMsg("ai","你好，我是启明培训的 AI 客服（演示）。问我课程价格、退费规则、报名流程都可以，回答会带引用出处；知识库里没有的，我会明确说不知道。");
+render();
+</script>
+</body>
+</html>
